@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#142126" />
+    <meta name="description" content="GuitarFlow — a guitar fretboard and backing track for improvisation in B minor." />
+    <title>GuitarFlow</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%229%22%20fill%3D%22%23a8f0cb%22%2F%3E%3Cpath%20d%3D%22M6%2022h5l4-12%205%2020%205-23%204%2015h5%22%20fill%3D%22none%22%20stroke%3D%22%23142126%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="9" fill="currentColor"/>
+          <path d="M6 22h5l4-12 5 20 5-23 4 15h5" fill="none" stroke="#142126" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1>GuitarFlow</h1>
+      </div>
+      <p>Improvisation in B minor <span>·</span> Bm</p>
+    </header>
+
+    <main class="shell">
+      <noscript><p class="audio-error">Enable JavaScript to play sounds.</p></noscript>
+      <section class="player" aria-label="Backing track player">
+        <div class="player-controls">
+          <button class="play-backing-track-button play-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            <span>Play</span>
+          </button>
+          <button class="pause-backing-track-button icon-button" type="button" aria-label="Pause backing track" title="Pause" disabled>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          </button>
+          <button class="reload-backing-track-button icon-button" type="button" aria-label="Restart backing track" title="Restart">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.4 6M4 4v7h7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="track-settings">
+          <div class="seek-setting">
+            <label class="sr-only" for="seek">Playback position</label>
+            <input id="seek" type="range" min="0" max="1" value="0" step="0.1" disabled />
+            <div class="time-row"><span id="elapsed">0:00</span><span id="duration">—:—</span></div>
+          </div>
+          <div class="volume-setting">
+            <label for="volume">Volume</label>
+            <input id="volume" type="range" min="0" max="100" value="40" aria-valuetext="40%" />
+          </div>
+        </div>
+        <p class="sr-only" id="player-status" role="status">Ready to play</p>
+      </section>
+
+      <section class="board-panel" aria-label="Interactive guitar fretboard">
+        <div class="board-scroll">
+          <div class="fretboard">
+            <div class="fret-head" aria-hidden="true">
+              <span>Fret</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+            </div>
+            <div class="neck">
+              <div class="string-row"><span class="string-name">e</span><div class="string-track">
+                <button class="note root" style="--column: 2" data-sample="14" aria-label="B, string 1, fret 7">B</button>
+                <button class="note" style="--column: 4" data-sample="15" aria-label="C sharp, string 1, fret 9">C♯</button>
+                <button class="note" style="--column: 5" data-sample="16" aria-label="D, string 1, fret 10">D</button>
+              </div></div>
+              <div class="string-row"><span class="string-name">B</span><div class="string-track">
+                <button class="note" style="--column: 2" data-sample="11" aria-label="F sharp, string 2, fret 7">F♯</button>
+                <button class="note" style="--column: 3" data-sample="12" aria-label="G, string 2, fret 8">G</button>
+                <button class="note" style="--column: 5" data-sample="13" aria-label="A, string 2, fret 10">A</button>
+              </div></div>
+              <div class="string-row"><span class="string-name">G</span><div class="string-track">
+                <button class="note" style="--column: 1" data-sample="8" aria-label="C sharp, string 3, fret 6">C♯</button>
+                <button class="note" style="--column: 2" data-sample="9" aria-label="D, string 3, fret 7">D</button>
+                <button class="note" style="--column: 4" data-sample="10" aria-label="E, string 3, fret 9">E</button>
+              </div></div>
+              <div class="string-row"><span class="string-name">D</span><div class="string-track">
+                <button class="note" style="--column: 2" data-sample="6" aria-label="A, string 4, fret 7">A</button>
+                <button class="note root" style="--column: 4" data-sample="7" aria-label="B, string 4, fret 9">B</button>
+              </div></div>
+              <div class="string-row"><span class="string-name">A</span><div class="string-track">
+                <button class="note" style="--column: 2" data-sample="4" aria-label="E, string 5, fret 7">E</button>
+                <button class="note" style="--column: 4" data-sample="5" aria-label="F sharp, string 5, fret 9">F♯</button>
+              </div></div>
+              <div class="string-row"><span class="string-name">E</span><div class="string-track">
+                <button class="note root" style="--column: 2" data-sample="1" aria-label="B, string 6, fret 7">B</button>
+                <button class="note" style="--column: 4" data-sample="2" aria-label="C sharp, string 6, fret 9">C♯</button>
+                <button class="note" style="--column: 5" data-sample="3" aria-label="D, string 6, fret 10">D</button>
+              </div></div>
+            </div>
+          </div>
+        </div>
+        <p class="board-hint">Hover over or click a note</p>
+        <p class="sample-status" id="sample-status" role="status">Loading notes…</p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a href="https://www.youtube.com/watch?v=BwDJ0e1fssw&amp;ab_channel=abdobicas" target="_blank" rel="noopener noreferrer">Backing track source ↗</a>
+    </footer>
+    <script src="./script.js"></script>
+  </body>
+</html>
